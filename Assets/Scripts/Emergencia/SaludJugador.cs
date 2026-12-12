@@ -14,8 +14,8 @@ public class SaludJugador : MonoBehaviour
  
     [Header("Humo")]
     [SerializeField] HumoAmbiente humo;
-    [SerializeField] float danoHumoDePie = 1.5f;
-    [SerializeField] float danoHumoAgachado = 0.4f;
+    [SerializeField] float danoHumoDePie = 0.75f;
+    [SerializeField] float danoHumoAgachado = 0.2f;
     [SerializeField] Bounds interior = new Bounds(new Vector3(9f, 6f, 1.5f), new Vector3(30f, 13f, 9f));
 
     [Header("Referencias")]

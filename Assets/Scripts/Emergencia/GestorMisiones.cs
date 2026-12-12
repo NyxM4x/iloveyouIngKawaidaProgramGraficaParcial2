@@ -21,7 +21,7 @@ public class GestorMisiones : MonoBehaviour
     [SerializeField] Extintor extintor;
 
     [Header("Tiempo")]
-    [SerializeField] float segundosParaRescatar = 180f;
+    [SerializeField] float segundosParaRescatar = 240f;
 
     [Header("Interfaz")]
     [SerializeField] TMP_Text textoMisiones;

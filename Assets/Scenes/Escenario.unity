@@ -32774,7 +32774,7 @@ MonoBehaviour:
     m_Center: {x: 9, y: 1.5, z: 2.8}
     m_Extent: {x: 3, y: 1.5, z: 3.2}
   extintor: {fileID: 1323894842}
-  segundosParaRescatar: 180
+  segundosParaRescatar: 240
   textoMisiones: {fileID: 1575152148}
   textoAviso: {fileID: 844474829}
   textoResultados: {fileID: 772081642}
@@ -65547,8 +65547,8 @@ MonoBehaviour:
   danoPorSegundo: 20
   segundosEnLlamas: 2
   humo: {fileID: 1772883861}
-  danoHumoDePie: 1.5
-  danoHumoAgachado: 0.4
+  danoHumoDePie: 0.75
+  danoHumoAgachado: 0.2
   interior:
     m_Center: {x: 9, y: 6, z: 1.5}
     m_Extent: {x: 15, y: 6.5, z: 4.5}
