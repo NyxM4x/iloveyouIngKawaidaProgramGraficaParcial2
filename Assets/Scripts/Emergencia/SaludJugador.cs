@@ -23,7 +23,9 @@ public class SaludJugador : MonoBehaviour
     float vida;
     float tiempoEnLlamas;   // segundos que le quedan ardiendo
     bool derrotado;
- 
+
+    public bool Derrotado => derrotado;
+
     void Start()
     {
         vida = vidaMaxima;

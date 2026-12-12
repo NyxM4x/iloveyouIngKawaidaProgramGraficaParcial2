@@ -18,6 +18,7 @@ public class PersonaEvacuando : MonoBehaviour
 
     [Header("Desorientada")]
     [SerializeField] bool desorientada;
+    [SerializeField] bool atrapada;
     [SerializeField] Transform jugador;
 
     NavMeshAgent agente;
@@ -28,6 +29,12 @@ public class PersonaEvacuando : MonoBehaviour
     float espera;
     bool evacuando;
     bool siguiendo;
+
+    public bool Atrapada => atrapada;
+    public bool Salvada { get; private set; }
+
+    public bool AlAlcance => evacuando && desorientada && !siguiendo
+        && Vector3.Distance(transform.position, jugador.position) < 2.5f;
 
     void Awake()
     {
@@ -68,7 +75,7 @@ public class PersonaEvacuando : MonoBehaviour
     {
         if (!evacuando)
         {
-            Pasear();
+            if (!atrapada) Pasear();
         }
         else if (desorientada)
         {
@@ -109,8 +116,10 @@ public class PersonaEvacuando : MonoBehaviour
         if (!siguiendo)
         {
             // con E cerca de ella empieza a seguir
-            bool cerca = Vector3.Distance(transform.position, jugador.position) < 2.5f;
-            siguiendo = cerca && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+            siguiendo = AlAlcance && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+
+            // no tapa las puertas al seguir
+            if (siguiendo) cuerpo.GetComponentInChildren<Collider>().enabled = false;
             return;
         }
 
@@ -118,6 +127,7 @@ public class PersonaEvacuando : MonoBehaviour
         if (Vector3.Distance(transform.position, puntoEncuentro.position) < radioEncuentro + 2f)
         {
             desorientada = false;
+            Salvada = true;
             agente.stoppingDistance = paradaNormal;
             IrAlEncuentro();
             return;
