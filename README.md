@@ -2,6 +2,15 @@
 
 proyecto 2 program grafica
 
+## Ejecutable y video
+
+No están dentro del código: se descargan desde [Releases](https://github.com/NyxM4x/iloveyouIngKawaidaProgramGraficaParcial2/releases/latest).
+
+| Archivo | Qué es |
+|---|---|
+| [SimulacroFICCT_Windows.zip](https://github.com/NyxM4x/iloveyouIngKawaidaProgramGraficaParcial2/releases/latest/download/SimulacroFICCT_Windows.zip) | Ejecutable de Windows. Extraer todo y abrir `SimulacroFICCT.exe`, no necesita Unity |
+| [Video_Gameplay.mp4](https://github.com/NyxM4x/iloveyouIngKawaidaProgramGraficaParcial2/releases/latest/download/Video_Gameplay.mp4) | Video de una partida completa |
+
 ## Controles
 
 | Tecla | Acción |
