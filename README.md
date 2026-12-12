@@ -2,6 +2,28 @@
 
 proyecto 2 program grafica
 
+## Controles
+
+| Tecla | Acción |
+|---|---|
+| W A S D o flechas | Moverse |
+| Ratón | Mirar |
+| Shift izquierdo | Correr |
+| C (mantener) | Agacharse |
+| E | Interactuar |
+| Clic izquierdo (mantener) | Rociar con el extintor |
+| R | Reiniciar al terminar la partida |
+
+## Misiones
+
+| Misión | Cómo |
+|---|---|
+| Rescatar a las 3 atrapadas | Personas en rojo en los pisos 2, 3 y 4. Con **E** siguen al jugador hasta el patio. Hay 4 minutos desde que suena la alarma |
+| Pulsar la alarma | En el aula izquierda de planta baja, con **E**. Si nadie la pulsa, suena sola a los 45 s |
+| Cerrar la puerta del aula con fuego | Puerta roja del aula del medio de planta baja, con **E** y sin nadie dentro |
+
+Se pierde si la vida llega a 0 (fuego o humo) o si se acaba el tiempo. Al terminar aparecen los resultados.
+
 ## Dónde está cada función
 
 Los scripts están en `Assets/Scripts/` y `Assets/Scripts/Emergencia/`. Los objetos citados están en la escena `Escenario`.
