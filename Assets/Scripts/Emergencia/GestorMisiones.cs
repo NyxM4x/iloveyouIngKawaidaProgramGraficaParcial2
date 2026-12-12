@@ -18,6 +18,7 @@ public class GestorMisiones : MonoBehaviour
     [SerializeField] Transform bisagra;
     [SerializeField] NavMeshObstacle obstaculoPuerta;
     [SerializeField] Bounds aulaPuerta;
+    [SerializeField] Extintor extintor;
 
     [Header("Tiempo")]
     [SerializeField] float segundosParaRescatar = 180f;
@@ -110,6 +111,13 @@ public class GestorMisiones : MonoBehaviour
                 obstaculoPuerta.enabled = true;
             }
         }
+        else if (!extintor.Recogido && Cerca(extintor.transform))
+        {
+            textoAviso.text = "E - Coger el extintor";
+            if (pulsaE) extintor.Recoger();
+        }
+
+        if (textoAviso.text == "") textoAviso.text = extintor.Aviso;
     }
 
     bool Cerca(Transform objeto)
