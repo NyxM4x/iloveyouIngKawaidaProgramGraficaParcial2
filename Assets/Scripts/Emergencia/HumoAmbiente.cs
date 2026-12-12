@@ -9,6 +9,9 @@ public class HumoAmbiente : MonoBehaviour
 
     bool activo;
 
+    // de 0 sin humo a 1 con todo el humo
+    public float Nivel => activo ? RenderSettings.fogDensity / densidadMaxima : 0f;
+
     public void Activar()
     {
         activo = true;

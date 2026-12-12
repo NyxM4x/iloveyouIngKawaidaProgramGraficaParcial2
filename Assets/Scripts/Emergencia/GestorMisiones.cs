@@ -65,7 +65,7 @@ public class GestorMisiones : MonoBehaviour
         if (emergencia.Iniciada) tiempo += Time.deltaTime;
         salvadas = personas.Count(p => p.Atrapada && p.Salvada);
 
-        if (salud.Derrotado) Terminar("FRACASO: TE QUEMASTE");
+        if (salud.Derrotado) Terminar(salud.Asfixiado ? "FRACASO: TE ASFIXIASTE" : "FRACASO: TE QUEMASTE");
         else if (salvadas == totalAtrapadas) Terminar("ÉXITO: EVACUACIÓN COMPLETA");
         else if (tiempo >= segundosParaRescatar) Terminar("FRACASO: SE ACABÓ EL TIEMPO");
         else
@@ -129,7 +129,11 @@ public class GestorMisiones : MonoBehaviour
     void Terminar(string titulo)
     {
         terminado = true;
-        if (!salud.Derrotado) controlador.enabled = false;
+        if (!salud.Derrotado)
+        {
+            controlador.enabled = false;
+            salud.Detener();
+        }
 
         textoMisiones.text = "";
         textoAviso.text = "";

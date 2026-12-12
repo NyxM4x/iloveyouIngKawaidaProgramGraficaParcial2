@@ -10,11 +10,16 @@ public class ControladorPrimeraPersona : MonoBehaviour
     [SerializeField] InputActionReference accionMover;
     [SerializeField] InputActionReference accionMirar;
     [SerializeField] InputActionReference accionCorrer;
+    [SerializeField] InputActionReference accionAgacharse;
 
     [Header("Velocidades (m/s)")]
     [SerializeField] float velocidadCaminar = 3.2f;
     [SerializeField] float velocidadCorrer = 5.4f;
+    [SerializeField] float velocidadAgachado = 1.8f;
     [SerializeField] float gravedad = -20f;
+
+    [Header("Agacharse")]
+    [SerializeField] float alturaAgachado = 1f;
 
     [Header("Mirada")]
     [SerializeField] float sensibilidad = 0.12f;
@@ -23,10 +28,16 @@ public class ControladorPrimeraPersona : MonoBehaviour
     CharacterController controlador;
     float velocidadVertical;
     float giroVertical;
+    float alturaNormal;
+    float alturaOjos;
+
+    public bool Agachado { get; private set; }
 
     void Awake()
     {
         controlador = GetComponent<CharacterController>();
+        alturaNormal = controlador.height;
+        alturaOjos = camara.localPosition.y;
     }
 
     void OnEnable()
@@ -34,6 +45,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
         accionMover.action.Enable();
         accionMirar.action.Enable();
         accionCorrer.action.Enable();
+        accionAgacharse.action.Enable();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -47,7 +59,29 @@ public class ControladorPrimeraPersona : MonoBehaviour
     void Update()
     {
         Mirar();
+        Agacharse();
         Mover();
+    }
+
+    // baja el cuerpo y la camara mientras se mantiene la tecla
+    void Agacharse()
+    {
+        Agachado = accionAgacharse.action.IsPressed() || (Agachado && HayTechoEncima());
+        float altura = Agachado ? alturaAgachado : alturaNormal;
+        controlador.height = altura;
+        controlador.center = Vector3.up * (altura / 2f);
+
+        Vector3 ojos = camara.localPosition;
+        ojos.y = Mathf.MoveTowards(ojos.y, alturaOjos - (alturaNormal - altura), 5f * Time.deltaTime);
+        camara.localPosition = ojos;
+    }
+
+    bool HayTechoEncima()
+    {
+        float radio = controlador.radius * 0.9f;
+        Vector3 desde = transform.position + Vector3.up * (alturaAgachado / 2f);
+        float distancia = alturaNormal - radio - alturaAgachado / 2f;
+        return Physics.SphereCast(desde, radio, Vector3.up, out _, distancia, Physics.AllLayers, QueryTriggerInteraction.Ignore);
     }
 
     void Mirar()
@@ -64,6 +98,7 @@ public class ControladorPrimeraPersona : MonoBehaviour
     {
         Vector2 entrada = accionMover.action.ReadValue<Vector2>();
         float velocidad = accionCorrer.action.IsPressed() ? velocidadCorrer : velocidadCaminar;
+        if (Agachado) velocidad = velocidadAgachado;
 
         // Convierte la tecla pulsada en una dirección según hacia dónde mira el jugador.
         Vector3 direccion = transform.right * entrada.x + transform.forward * entrada.y;

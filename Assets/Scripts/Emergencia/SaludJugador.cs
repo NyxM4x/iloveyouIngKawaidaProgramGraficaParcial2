@@ -12,6 +12,12 @@ public class SaludJugador : MonoBehaviour
     [SerializeField] float danoPorSegundo = 20f;
     [SerializeField] float segundosEnLlamas = 2f;   // sigue ardiendo un rato después de salir del fuego
  
+    [Header("Humo")]
+    [SerializeField] HumoAmbiente humo;
+    [SerializeField] float danoHumoDePie = 1.5f;
+    [SerializeField] float danoHumoAgachado = 0.4f;
+    [SerializeField] Bounds interior = new Bounds(new Vector3(9f, 6f, 1.5f), new Vector3(30f, 13f, 9f));
+
     [Header("Referencias")]
     [SerializeField] ControladorPrimeraPersona controlador;
     [SerializeField] Slider barraVida;
@@ -25,6 +31,7 @@ public class SaludJugador : MonoBehaviour
     bool derrotado;
 
     public bool Derrotado => derrotado;
+    public bool Asfixiado { get; private set; }
 
     void Start()
     {
@@ -53,21 +60,40 @@ public class SaludJugador : MonoBehaviour
         }
  
         bool ardiendo = tiempoEnLlamas > 0f;
+        float dano = DanoPorHumo();
         if (ardiendo)
         {
             tiempoEnLlamas -= Time.deltaTime;
-            // Time.deltaTime son los segundos desde el cuadro anterior:
-            // multiplicar por él hace que se pierda danoPorSegundo en cada segundo.
-            vida -= danoPorSegundo * Time.deltaTime;
-            barraVida.value = vida;
-            if (vida <= 0f)
-            {
-                Perder();
-                return;
-            }
+            dano += danoPorSegundo;
         }
- 
+
+        // Time.deltaTime son los segundos desde el cuadro anterior:
+        // multiplicar por él hace que se pierda ese daño en cada segundo.
+        vida -= dano * Time.deltaTime;
+        barraVida.value = vida;
+        if (vida <= 0f)
+        {
+            Asfixiado = !ardiendo;
+            Perder();
+            return;
+        }
+
         MostrarQuemadura(ardiendo);
+    }
+
+    // el humo quita menos vida agachado
+    float DanoPorHumo()
+    {
+        if (!interior.Contains(transform.position)) return 0f;
+        return humo.Nivel * (controlador.Agachado ? danoHumoAgachado : danoHumoDePie);
+    }
+
+    // al terminar la partida ya no recibe daño
+    public void Detener()
+    {
+        llamasEnVista.Stop();
+        sonidoQuemadura.Stop();
+        enabled = false;
     }
  
     void MostrarQuemadura(bool ardiendo)
@@ -104,6 +130,6 @@ public class SaludJugador : MonoBehaviour
         llamasEnVista.Stop();
         sonidoQuemadura.Stop();
         mensajeFinal.SetActive(true);
-        Debug.Log("El jugador se quemó.");
+        Debug.Log(Asfixiado ? "El jugador se asfixió." : "El jugador se quemó.");
     }
 }
